@@ -653,9 +653,7 @@ $csrfToken = cvcarts_csrf_token();
 
                 cameraStopRequested = false;
                 startCameraButton.disabled = true;
-                const source = cameraId || {
-                    facingMode: looksMobile ? { exact: 'environment' } : { ideal: 'user' }
-                };
+                const source = cameraId || { facingMode: 'environment' };
                 let startPromise;
                 try {
                     startPromise = scanner.start(source, scannerConfig(), onScanSuccess);
