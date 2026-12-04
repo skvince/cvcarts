@@ -1,0 +1,69 @@
+.users-table {
+    width: 100%;
+    min-width: 850px;
+}
+
+.users-table th,
+.users-table td {
+    vertical-align: middle;
+}
+
+.users-table .user-identity {
+    display: flex;
+    min-width: 190px;
+    align-items: center;
+    gap: 10px;
+}
+
+.users-table .user-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 2px solid #dcebe0;
+    border-radius: 50%;
+    background: #f2f7f3;
+    object-fit: cover;
+}
+
+.users-table .user-avatar-placeholder {
+    display: block;
+    background-color: #dff3e5;
+    background-image: url('../../images/default-student-avatar.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.users-table .user-name {
+    min-width: 0;
+    color: var(--deep-green);
+    font-weight: var(--fw-semibold);
+    overflow-wrap: anywhere;
+}
+
+.users-toolbar {
+    margin-bottom: 16px;
+}
+
+.users-table .status {
+    text-transform: capitalize;
+    font-size: var(--fs-caption);
+}
+
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+    text-align: right;
+}
+
+.users-table th:nth-child(3),
+.users-table td:nth-child(3),
+.users-table th:nth-child(4),
+.users-table td:nth-child(4) {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .users-toolbar .filter-form {
+        grid-template-columns: 1fr;
+    }
+}

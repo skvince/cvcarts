@@ -1,0 +1,635 @@
+/* ========================================
+   CVCARTS ADMIN - SALES REPORT
+   Compact layout using existing shared theme
+======================================== */
+
+.sales-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.sales-page-heading .page-heading {
+    margin-bottom: 0;
+}
+
+.sales-print-period {
+    display: none;
+}
+
+.sales-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, .7fr)) minmax(max-content, 1.3fr);
+    align-items: end;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.sales-period-field {
+    display: grid;
+    gap: 5px;
+    color: var(--deep-green);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+}
+
+.sales-toolbar .form-select {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-height);
+    border-color: var(--border);
+    border-radius: 9px;
+    background: #f8fcf7;
+    color: var(--text);
+    font-size: var(--fs-body);
+}
+
+.sales-toolbar .form-select:disabled {
+    opacity: .58;
+    cursor: not-allowed;
+}
+
+.sales-toolbar .filter-actions {
+    grid-column: auto;
+    align-items: end;
+}
+
+.sales-toolbar .filter-actions .btn {
+    white-space: nowrap;
+}
+
+.sales-toolbar .filter-actions .btn-secondary {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--deep-green);
+    box-shadow: none;
+}
+
+.sales-toolbar .filter-actions .btn-secondary:hover {
+    background: var(--surface-soft);
+    color: var(--deep-green);
+    transform: translateY(-1px);
+}
+
+/* Summary cards */
+.sales-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.sales-stats .stat-card {
+    position: relative;
+    min-width: 0;
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.sales-stats .stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+}
+
+.sales-stats .stat-icon {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eaf4ed;
+    color: var(--emerald);
+    font-size: 19px;
+}
+
+.sales-stats .stat-card-blue .stat-icon {
+    background: #e6f3f4;
+    color: #176d75;
+}
+
+.sales-stats p {
+    max-width: calc(100% - 58px);
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: .04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.sales-stats h2 {
+    max-width: 100%;
+    margin: 0;
+    color: var(--deep-green);
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.2vw, 32px);
+    font-weight: var(--fw-bold);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.sales-stats .stat-card-emerald,
+.sales-stats .stat-card-blue {
+    border-left: 3px solid var(--emerald);
+}
+
+.sales-stats .stat-card-blue {
+    border-left-color: #3c9ca2;
+}
+
+.sales-stats .stat-icon i {
+    display: block;
+}
+
+.sales-stats .stat-card-blue h2 {
+    color: #176d75;
+}
+
+.sales-stats .stat-card-emerald h2 {
+    color: var(--deep-green);
+}
+
+/* Two-column sales breakdown */
+.sales-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.sales-overview-grid {
+    grid-template-areas: "monthly payment";
+    align-items: start;
+}
+
+.sales-overview-grid > .monthly-overview-panel,
+.sales-overview-grid > .payment-breakdown-panel {
+    align-self: start;
+    margin-block-start: 0;
+}
+
+.monthly-overview-panel {
+    grid-area: monthly;
+}
+
+.payment-breakdown-panel {
+    grid-area: payment;
+}
+
+.sales-breakdown-panel {
+    min-width: 0;
+    padding: 22px;
+}
+
+.sales-breakdown-panel .panel-heading {
+    margin-bottom: 10px;
+}
+
+.sales-breakdown-panel .panel-heading h2,
+.sales-transactions .panel-heading h2 {
+    margin: 0;
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+}
+
+/* Payment method rows */
+.sales-breakdown-panel .info-list {
+    width: 100%;
+}
+
+.sales-breakdown-panel .payment-method-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e7efe8;
+}
+
+.sales-breakdown-panel .payment-method-row:last-child {
+    border-bottom: 0;
+}
+
+.sales-breakdown-panel .payment-method-row strong {
+    display: block;
+    color: var(--deep-green);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-semibold);
+}
+
+.sales-breakdown-panel .payment-method-row small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: var(--fs-caption);
+}
+
+.sales-breakdown-panel .stock-pill {
+    flex-shrink: 0;
+}
+
+.monthly-overview-panel {
+    min-width: 0;
+    padding: 22px;
+}
+
+.monthly-overview-panel .panel-heading {
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.monthly-overview-panel .panel-heading h2 {
+    margin: 0;
+    color: var(--deep-green);
+    font-size: 16px;
+    font-weight: var(--fw-bold);
+}
+
+.monthly-overview-panel .panel-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.monthly-overview-panel .panel-heading-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eaf4ed;
+    color: var(--emerald);
+}
+
+.monthly-chart-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-color: #b6d5c1 transparent;
+    scrollbar-width: thin;
+}
+
+.monthly-chart-inner {
+    min-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 2px 3px;
+}
+
+.monthly-chart-empty {
+    min-height: 100px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.monthly-series-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.monthly-series-heading h3,
+.monthly-series-heading > span {
+    margin: 0;
+    color: var(--deep-green);
+    font-size: 12px;
+    font-weight: var(--fw-bold);
+}
+
+.monthly-chart-plot {
+    position: relative;
+    height: 142px;
+}
+
+.monthly-chart-gridlines,
+.monthly-chart-bars {
+    position: absolute;
+    inset: 22px 0 0;
+}
+
+.monthly-chart-gridlines {
+    pointer-events: none;
+}
+
+.monthly-chart-gridlines span {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-top: 1px dashed #e2ebe5;
+}
+
+.monthly-chart-bars {
+    display: grid;
+    gap: 9px;
+}
+
+.monthly-chart-column {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.monthly-chart-value {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    max-width: 100%;
+    color: #42534a;
+    font-size: 10px;
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.monthly-chart-bar {
+    width: min(34px, 54%);
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg, #2ca96b, #168653);
+}
+
+.monthly-chart-series-orders .monthly-chart-bar {
+    background: linear-gradient(180deg, #8ad43b, #539a28);
+}
+
+.monthly-chart-labels {
+    display: grid;
+    gap: 9px;
+    margin-top: 7px;
+}
+
+.monthly-chart-labels span {
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Sales summary */
+.sales-summary {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #d5ead6;
+    border-radius: 10px;
+    background: #eff8ed;
+}
+
+.sales-summary-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #dff1df;
+    color: #08784d;
+    font-size: 18px;
+}
+
+.sales-summary strong {
+    display: block;
+    color: var(--deep-green);
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+}
+
+.sales-summary p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: var(--fs-caption);
+}
+
+/* Transaction history */
+.sales-transactions {
+    min-width: 0;
+    padding: 22px;
+}
+
+.sales-transactions .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.sales-result-count {
+    color: var(--muted);
+    font-size: var(--fs-caption);
+}
+
+.sales-transactions .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.sales-transactions .history-table {
+    width: 100%;
+    min-width: 650px;
+    margin-bottom: 0;
+}
+
+.sales-empty-state {
+    padding: 24px !important;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .sales-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sales-toolbar {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .sales-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sales-toolbar .filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .sales-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sales-overview-grid {
+        grid-template-areas: "monthly" "payment";
+    }
+}
+
+@media (max-width: 480px) {
+    .sales-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .sales-stats .stat-card {
+        min-height: 124px;
+        padding: 18px;
+    }
+
+    .sales-stats .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .sales-stats h2 {
+        font-size: clamp(24px, 7vw, 28px);
+    }
+
+    .sales-stats p {
+        font-size: 11px;
+    }
+
+    .sales-breakdown-panel,
+    .sales-transactions {
+        padding: 18px;
+    }
+
+    .sales-toolbar {
+        width: 100%;
+    }
+
+    .sales-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .sales-toolbar .filter-actions {
+        flex-direction: column;
+    }
+
+    .sales-toolbar .filter-actions .btn {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        margin: 14mm;
+    }
+
+    .top-strip,
+    .top-header,
+    .sidebar,
+    .sidebar-backdrop,
+    .sales-toolbar {
+        display: none !important;
+    }
+
+    body,
+    .app-layout {
+        min-height: 0 !important;
+        background: #fff !important;
+    }
+
+    .app-layout {
+        display: block !important;
+    }
+
+    .main-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sales-page-heading {
+        display: block;
+        margin-bottom: 14px;
+    }
+
+    .sales-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .sales-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .sales-stats .stat-card,
+    .sales-breakdown-panel {
+        break-inside: avoid;
+    }
+
+    .sales-stats .stat-card,
+    .sales-breakdown-panel,
+    .sales-transactions {
+        border: 1px solid #bbb;
+        box-shadow: none !important;
+    }
+
+    .sales-print-period {
+        display: block;
+        margin: 4px 0 0;
+        color: #333;
+        font-size: 10pt;
+    }
+
+    .sales-stats .stat-card:hover {
+        transform: none;
+        box-shadow: none !important;
+    }
+
+    .sales-transactions .table-wrapper {
+        overflow: visible;
+    }
+
+    .sales-transactions .history-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: auto;
+    }
+
+    .sales-transactions .history-table tr {
+        break-inside: avoid;
+    }
+}

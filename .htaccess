@@ -1,0 +1,34 @@
+Options -Indexes
+php_value upload_max_filesize 4M
+php_value post_max_size 6M
+php_value max_file_uploads 20
+
+RewriteEngine On
+
+# Do not serve repository metadata if it is ever uploaded by mistake.
+RewriteRule (^|/)\.git(?:/|$) - [F,L]
+
+# Upgrade public traffic using the configured Apache virtual-host name, not a client-supplied host.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{SERVER_NAME} ^[A-Za-z0-9.-]+$
+RewriteCond %{SERVER_NAME} !^(?:localhost|127\.0\.0\.1)$ [NC]
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+
+<FilesMatch "(^\.env(?:\.|$)|composer\.(?:json|lock)$|.*\.sql$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self'; worker-src 'self' blob:"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+RewriteRule ^robots\.txt$ robots.php [END]
+RewriteRule ^sitemap\.xml$ sitemap.php [END]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [END]
