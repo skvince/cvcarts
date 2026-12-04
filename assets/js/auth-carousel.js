@@ -64,7 +64,7 @@
             return;
         }
         var destination = new URL(link.href, window.location.href);
-        if (destination.origin !== window.location.origin || !/\/auth\/(login|register|forgot-password)\.php$/.test(destination.pathname) || destination.pathname === window.location.pathname) {
+        if (destination.origin !== window.location.origin || !/\/auth\/(login|register|forgot-password)$/.test(destination.pathname) || destination.pathname === window.location.pathname) {
             return;
         }
         event.preventDefault();

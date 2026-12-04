@@ -2,8 +2,28 @@
 
 require_once __DIR__ . '/../config/app.php';
 
+function cvcarts_clean_route_path(string $path): string {
+    $suffixOffset = strcspn($path, '?#');
+    $routePath = substr($path, 0, $suffixOffset);
+    $suffix = substr($path, $suffixOffset);
+    $routePath = '/' . ltrim($routePath, '/');
+
+    if (preg_match('~/index\.php$~i', $routePath)) {
+        $routePath = substr($routePath, 0, -strlen('/index.php'));
+        if ($routePath === '') {
+            $routePath = '/';
+        } else {
+            $routePath .= '/';
+        }
+    } elseif (preg_match('~\.php$~i', $routePath)) {
+        $routePath = substr($routePath, 0, -4);
+    }
+
+    return $routePath . $suffix;
+}
+
 function cvcarts_url(string $path): string {
-    return CVCARTS_BASE_PATH . '/' . ltrim($path, '/');
+    return CVCARTS_BASE_PATH . cvcarts_clean_route_path($path);
 }
 
 function cvcarts_absolute_url(string $path): string {

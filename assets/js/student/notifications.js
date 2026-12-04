@@ -10,7 +10,7 @@
     const appBase = appScript
         ? appScript.src.replace(/\/assets\/js\/modal\.js(?:\?.*)?$/, '')
         : '';
-    const endpoint = appBase + '/api/notifications.php';
+    const endpoint = appBase + '/api/notifications';
 
     const pendingReads = new Set();
     const readNotifications = new Set();
