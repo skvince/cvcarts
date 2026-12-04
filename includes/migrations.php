@@ -636,16 +636,31 @@ function cvcarts_migrate_product_barcode(PDO $db): void {
     $check->execute(['migration_key' => $migrationKey]);
     if ($check->fetchColumn()) return;
 
-    if (!cvcarts_column_exists($db, 'products', 'barcode')) {
-        $db->exec('ALTER TABLE products ADD COLUMN barcode VARCHAR(64) DEFAULT NULL');
+    $lockName = 'cvcarts_' . $migrationKey;
+    $lock = $db->prepare('SELECT GET_LOCK(:lock_name, 10)');
+    $lock->execute(['lock_name' => $lockName]);
+    if ((int)$lock->fetchColumn() !== 1) {
+        throw new RuntimeException('Could not acquire the product barcode migration lock.');
     }
-    $index = $db->prepare("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND INDEX_NAME = 'products_barcode_idx' LIMIT 1");
-    $index->execute();
-    if (!$index->fetchColumn()) {
-        $db->exec('CREATE INDEX products_barcode_idx ON products (barcode)');
+
+    try {
+        $check->execute(['migration_key' => $migrationKey]);
+        if ($check->fetchColumn()) return;
+
+        if (!cvcarts_column_exists($db, 'products', 'barcode')) {
+            $db->exec('ALTER TABLE products ADD COLUMN barcode VARCHAR(64) DEFAULT NULL');
+        }
+        $index = $db->prepare("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'products' AND INDEX_NAME = 'products_barcode_idx' LIMIT 1");
+        $index->execute();
+        if (!$index->fetchColumn()) {
+            $db->exec('CREATE INDEX products_barcode_idx ON products (barcode)');
+        }
+        $db->prepare('INSERT IGNORE INTO schema_migrations (migration_key) VALUES (:migration_key)')
+            ->execute(['migration_key' => $migrationKey]);
+    } finally {
+        $release = $db->prepare('SELECT RELEASE_LOCK(:lock_name)');
+        $release->execute(['lock_name' => $lockName]);
     }
-    $db->prepare('INSERT IGNORE INTO schema_migrations (migration_key) VALUES (:migration_key)')
-        ->execute(['migration_key' => $migrationKey]);
 }
 
 function cvcarts_migrate_student_profile_images(PDO $db): void {

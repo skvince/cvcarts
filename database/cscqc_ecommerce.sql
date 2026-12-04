@@ -64,13 +64,17 @@ CREATE TABLE `products` (
 
   `deleted_at` datetime DEFAULT NULL,
 
+  `barcode` varchar(64) DEFAULT NULL,
+
   `created_at` timestamp NULL DEFAULT current_timestamp(),
 
   `has_sizes` tinyint(1) NOT NULL DEFAULT 0,
 
   `product_type` varchar(20) NOT NULL DEFAULT 'individual',
 
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+
+  KEY `products_barcode_idx` (`barcode`)
 
 ) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `product_images` (
@@ -314,6 +318,8 @@ CREATE TABLE `product_sizes` (
 
   `stock` int(11) NOT NULL DEFAULT 0,
 
+  `price` decimal(10,2) NOT NULL DEFAULT 0.00,
+
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
 
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -341,6 +347,8 @@ CREATE TABLE `product_components` (
 
   `stock` int(11) NOT NULL DEFAULT 0,
 
+  `price` decimal(10,2) NOT NULL DEFAULT 0.00,
+
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
 
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -365,6 +373,8 @@ CREATE TABLE `component_sizes` (
   `size` varchar(50) NOT NULL,
 
   `stock` int(11) NOT NULL DEFAULT 0,
+
+  `price` decimal(10,2) NOT NULL DEFAULT 0.00,
 
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
 
