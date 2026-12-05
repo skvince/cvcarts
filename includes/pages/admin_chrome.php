@@ -36,6 +36,7 @@ function cvcarts_admin_header(array $user, array $alerts = []): void {
                 <i class="bi bi-bell" aria-hidden="true"></i>
                 <?php if ((int)$alerts['notification_count'] > 0): ?><span class="notification-badge"><?= (int)$alerts['notification_count'] ?></span><?php endif; ?>
             </a>
+            <?= cvcarts_theme_toggle() ?>
             <details class="header-menu profile-menu">
                 <summary class="admin-profile" aria-label="Open account menu">
                     <img src="<?= cvcarts_h(cvcarts_profile_image_url(is_string($user['profile_image'] ?? null) ? $user['profile_image'] : null)) ?>" alt="">

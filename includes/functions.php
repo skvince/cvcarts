@@ -89,11 +89,39 @@ function cvcarts_session_expired_response(): void {
     cvcarts_redirect(cvcarts_url('/auth/login.php?expired=1&role=' . urlencode((string)$role)));
 }
 
+function cvcarts_theme_scope(): string {
+    $scriptName = strtolower(str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? '')));
+    if (str_contains($scriptName, '/auth/')) {
+        return 'auth';
+    }
+    if (str_contains($scriptName, '/admin/')) {
+        return 'admin';
+    }
+    if (str_contains($scriptName, '/student/')) {
+        return 'student';
+    }
+
+    $role = $_SESSION['user_role'] ?? '';
+    return in_array($role, ['admin', 'student'], true) ? $role : 'auth';
+}
+
 function cvcarts_favicon_tags(): string {
     $iconUrl = cvcarts_h(cvcarts_url('/assets/images/logo.png'));
+    $themeCss = cvcarts_h(cvcarts_url('/assets/css/shared/theme.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/shared/theme.css'));
+    $themeJs = cvcarts_h(cvcarts_url('/assets/js/theme.js') . '?v=' . filemtime(__DIR__ . '/../assets/js/theme.js'));
+    $themeScope = cvcarts_h(cvcarts_theme_scope());
     return '<link rel="icon" type="image/png" href="' . $iconUrl . '">' . PHP_EOL
         . '<link rel="shortcut icon" type="image/png" href="' . $iconUrl . '">' . PHP_EOL
-        . '<link rel="apple-touch-icon" href="' . $iconUrl . '">';
+        . '<link rel="apple-touch-icon" href="' . $iconUrl . '">' . PHP_EOL
+        . '<script>(function(){var s="' . $themeScope . '";var k=s==="admin"?"cvcarts_admin_theme":"cvcarts_student_theme";var t="light";if(s!=="auth"){try{t=localStorage.getItem(k)==="dark"?"dark":"light";}catch(e){}}var r=document.documentElement;r.setAttribute("data-theme-scope",s);r.setAttribute("data-theme",t);}());</script>' . PHP_EOL
+        . '<link rel="stylesheet" href="' . $themeCss . '">' . PHP_EOL
+        . '<script src="' . $themeJs . '" defer></script>';
+}
+
+function cvcarts_theme_toggle(): string {
+    return '<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">'
+        . '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+        . '</button>';
 }
 
 function cvcarts_student_profile_menu(array $user): string {
@@ -105,7 +133,8 @@ function cvcarts_student_profile_menu(array $user): string {
     ));
     $settingsUrl = cvcarts_h(cvcarts_url('/student/settings/index.php'));
 
-    return '<details class="header-menu profile-menu">'
+    return cvcarts_theme_toggle()
+        . '<details class="header-menu profile-menu">'
         . '<summary class="admin-profile" aria-label="Open account menu">'
         . '<img src="' . $profileImage . '" alt="">'
         . '<span>' . $firstName . '</span>'
