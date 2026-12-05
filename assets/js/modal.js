@@ -166,39 +166,39 @@
 
         const appBase = appScript.src.replace(/\/assets\/js\/modal\.js(?:\?.*)?$/, '');
         const stream = window.EventSource
-            ? new EventSource(appBase + '/api/realtime/stream')
+            ? new EventSource(appBase + '/api/realtime/stream.php')
             : null;
 
         const adminPage = sidebar.querySelector('a[href*="/admin/"]') !== null;
         const notificationLink = adminPage
-            ? header.querySelector('a[href*="/admin/notifications"]')
-            : header.querySelector('a[href*="/student/notifications"]');
-        const sidebarNotificationLink = sidebar.querySelector('a[href*="/notifications"]');
+            ? header.querySelector('a[href*="/admin/notifications/"]')
+            : header.querySelector('a[href*="/student/notifications/"]');
+        const sidebarNotificationLink = sidebar.querySelector('a[href*="/notifications/"]');
         let notificationBadge = notificationLink && notificationLink.querySelector('.notification-badge');
         let sidebarNotificationBadge = sidebarNotificationLink
             && sidebarNotificationLink.querySelector('.sidebar-notification-badge, .nav-sync-badge');
-        const cartLink = sidebar.querySelector('a[href*="/student/cart"]');
+        const cartLink = sidebar.querySelector('a[href*="/student/cart/"]');
         let lastEventId = 0;
         let hasUnsubmittedChanges = false;
         let realtimeRefreshQueued = false;
         let refreshTimer = null;
         const liveRefreshPaths = [
-            '/admin/dashboard',
-            '/admin/inventory',
-            '/admin/users',
-            '/admin/order-status',
-            '/admin/order-history',
-            '/admin/ready-to-claim',
-            '/admin/receipt',
-            '/student/dashboard',
-            '/student/shop',
-            '/student/cart',
-            '/student/checkout',
-            '/student/order-status',
-            '/student/order-history',
-            '/student/notifications',
-            '/student/receipt',
-            '/admin/sales'
+            '/admin/dashboard.php',
+            '/admin/inventory/index.php',
+            '/admin/users/index.php',
+            '/admin/order-status/index.php',
+            '/admin/order-history/index.php',
+            '/admin/ready-to-claim/index.php',
+            '/admin/receipt.php',
+            '/student/dashboard.php',
+            '/student/shop/index.php',
+            '/student/cart/index.php',
+            '/student/checkout/index.php',
+            '/student/order-status/index.php',
+            '/student/order-history/index.php',
+            '/student/notifications/index.php',
+            '/student/receipt.php',
+            '/admin/sales/index.php'
         ];
 
         function updateBadge(count) {
@@ -270,16 +270,16 @@
             }
 
             if (pending > 0) {
-                addItem('/admin/order-status/', 'bi-credit-card', pending + ' pending payment' + (pending === 1 ? '' : 's'),
+                addItem('/admin/order-status/index.php', 'bi-credit-card', pending + ' pending payment' + (pending === 1 ? '' : 's'),
                     (Number(state.payment_verification) || 0) + ' awaiting verification');
             }
             if (ready > 0) {
-                addItem('/admin/ready-to-claim/', 'bi-bag-check', ready + ' ready to claim',
+                addItem('/admin/ready-to-claim/index.php', 'bi-bag-check', ready + ' ready to claim',
                     'Scan the claiming QR code to release orders');
             }
             lowStock.slice(0, 5).forEach(function (item) {
                 if (!item || typeof item.label !== 'string') return;
-                addItem('/admin/inventory/', 'bi-exclamation-triangle', 'Low stock: ' + item.label,
+                addItem('/admin/inventory/index.php', 'bi-exclamation-triangle', 'Low stock: ' + item.label,
                     'Only ' + (Number(item.stock) || 0) + ' left in stock');
             });
 
@@ -289,8 +289,8 @@
                 empty.textContent = "You're all caught up. No low-stock or pending-payment alerts.";
                 dropdown.appendChild(empty);
             } else {
-                const target = pending > 0 ? '/admin/order-status/'
-                    : (ready > 0 ? '/admin/ready-to-claim/' : '/admin/inventory/');
+                const target = pending > 0 ? '/admin/order-status/index.php'
+                    : (ready > 0 ? '/admin/ready-to-claim/index.php' : '/admin/inventory/index.php');
                 const label = pending > 0 ? 'Review payments'
                     : (ready > 0 ? 'Ready to Claim' : 'View inventory');
                 const footer = document.createElement('a');
@@ -302,7 +302,7 @@
         }
 
         function refreshCounters() {
-            window.fetch(appBase + '/api/realtime/state', {
+            window.fetch(appBase + '/api/realtime/state.php', {
                 credentials: 'same-origin',
                 headers: { 'Accept': 'application/json' }
             }).then(function (response) {
@@ -348,8 +348,7 @@
         }
 
         function refreshMainContent() {
-            const path = (window.location.pathname.replace(appBase.replace(window.location.origin, ''), '') || '/')
-                .replace(/\/+$/, '') || '/';
+            const path = window.location.pathname.replace(appBase.replace(window.location.origin, ''), '') || '/';
             const main = document.querySelector('.main-content');
             if (!main || liveRefreshPaths.indexOf(path) === -1) return;
             if (filterRequestPending) {
@@ -572,7 +571,7 @@
 
     document.addEventListener('click', function (event) {
         const logoutLink = event.target.closest('a[href]');
-        if (logoutLink && new URL(logoutLink.href, window.location.href).pathname.endsWith('/auth/logout')) {
+        if (logoutLink && new URL(logoutLink.href, window.location.href).pathname.endsWith('/auth/logout.php')) {
             event.preventDefault();
             if (logoutLink.dataset.confirmPending === 'true') return;
             logoutLink.dataset.confirmPending = 'true';

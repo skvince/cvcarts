@@ -50,7 +50,7 @@
 
     function redirectExpired() {
         closeModal();
-        window.location.replace(config.keepAliveUrl.replace('/api/session/keepalive', '/auth/login?expired=1'));
+        window.location.replace(config.keepAliveUrl.replace('/api/session/keepalive.php', '/auth/login.php?expired=1'));
     }
 
     function pingBackend(useBeacon) {

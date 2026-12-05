@@ -48,8 +48,6 @@ Use the hosting panel's normal permissions. Do not set directories to world-writ
 
 Product and profile images are re-encoded with GD when the extension is available. The Docker image installs GD; shared hosting must enable it. Existing uploaded images are not rewritten. In local development only, uploads retain the prior validated-file behavior when GD is unavailable; production uploads fail clearly until GD is enabled.
 
-The root `.htaccess` provides extensionless application routes while keeping the PHP entry-point files in place. Apache must allow the project `.htaccess` and have `mod_rewrite` enabled. Keep the root `.htaccess` when uploading, including hidden files. Verify clean routes such as `/auth/login`, `/admin/dashboard`, and `/student/cart` on the hosted domain; refresh and use browser Back/Forward. Legacy GET/HEAD URLs ending in `.php` or `/index.php` redirect to their clean route, while POST requests are not redirected so existing submissions retain their method.
-
 ## 6. Production verification
 
 1. Open the canonical HTTPS domain and confirm aliases and HTTP requests redirect to it. Reverse-proxy deployments must configure trusted HTTPS state at the server rather than trusting arbitrary forwarded headers.
@@ -60,7 +58,7 @@ The root `.htaccess` provides extensionless application routes while keeping the
 6. Exercise registration, email verification, login/logout, session persistence, password reset, student/admin authorization, product listing and management, cart, checkout, payment-proof upload, order creation/history/status, QR claiming, receipts, and notifications on the hosted HTTPS site.
 7. Test rejection of invalid CSRF tokens, unauthorized admin/student requests, disallowed uploads, and requests to protected files and directories.
 8. Check error logs after each test and verify visitor responses never contain SQL, credentials, server paths, or stack traces.
-9. Verify `/robots.txt`, `/sitemap.xml`, clean routes for Admin, Student, and Authentication pages, and an invalid URL. The sitemap lists only public sign-in/registration/recovery pages; private app paths are excluded from crawler guidance and authenticated pages return `X-Robots-Tag: noindex`.
+9. Verify `/robots.txt`, `/sitemap.xml`, and an invalid URL. The sitemap lists only public sign-in/registration/recovery pages; private app paths are excluded from crawler guidance and authenticated pages return `X-Robots-Tag: noindex`.
 
 ## Project layout
 

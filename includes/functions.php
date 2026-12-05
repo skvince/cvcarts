@@ -322,7 +322,7 @@ function cvcarts_cleanup_expired_student_registrations(PDO $db): int {
 }
 
 function cvcarts_app_url(string $path): string {
-    return CVCARTS_BASE_URL . cvcarts_clean_route_path($path);
+    return CVCARTS_BASE_URL . '/' . ltrim($path, '/');
 }
 
 function cvcarts_mask_email(string $email): string {
