@@ -4,13 +4,7 @@ require_once __DIR__ . '/../includes/mailer.php';
 
 $db = cvcarts_db();
 cvcarts_cleanup_expired_student_registrations($db);
-$validSecurityQuestions = [
-    "What is your mother's maiden name?",
-    'What was the name of your first school?',
-    'What is the name of your favorite teacher?',
-    'What city were you born in?',
-    'What was your childhood nickname?',
-];
+$validSecurityQuestions = cvcarts_security_questions();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     cvcarts_require_csrf();
@@ -20,7 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = is_string($_POST['email'] ?? null) ? strtolower(trim($_POST['email'])) : '';
     $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
     $confirmPassword = is_string($_POST['confirm_password'] ?? null) ? $_POST['confirm_password'] : '';
-    $securityQuestion = is_string($_POST['security_question'] ?? null) ? trim($_POST['security_question']) : '';
+    $securityQuestionId = isset($_POST['security_question_id']) ? (int)$_POST['security_question_id'] : 0;
+    $securityQuestion = $validSecurityQuestions[$securityQuestionId] ?? '';
     $securityAnswer = is_string($_POST['security_answer'] ?? null) ? trim($_POST['security_answer']) : '';
     $agreeTerms = isset($_POST['agree_terms']) && is_string($_POST['agree_terms']) && $_POST['agree_terms'] === '1';
 
@@ -32,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     cvcarts_record_auth_attempt('student_signup', $email, false);
 
-    if ($firstName === '' || $lastName === '' || $email === '' || $password === '' || $confirmPassword === '' || !in_array($securityQuestion, $validSecurityQuestions, true) || $securityAnswer === '') {
+    if ($firstName === '' || $lastName === '' || $email === '' || $password === '' || $confirmPassword === '' || $securityQuestion === '' || $securityAnswer === '') {
         cvcarts_flash('error', 'Please complete all required fields.');
         cvcarts_redirect(cvcarts_url('/auth/register.php'));
     }
@@ -69,13 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $answerHash = password_hash(cvcarts_normalize_answer($securityAnswer), PASSWORD_DEFAULT);
     $db->beginTransaction();
     try {
-        $insert = $db->prepare("INSERT INTO users (first_name, middle_name, last_name, email, password_hash, security_question, security_answer_hash, role, is_verified, is_active, account_status, registration_status, created_at) VALUES (:first_name, :middle_name, :last_name, :email, :password_hash, :security_question, :security_answer_hash, 'student', 0, 0, 'pending_verification', 'pending', NOW())");
+        $insert = $db->prepare("INSERT INTO users (first_name, middle_name, last_name, email, password_hash, security_question_id, security_question, security_answer_hash, role, is_verified, is_active, account_status, registration_status, created_at) VALUES (:first_name, :middle_name, :last_name, :email, :password_hash, :security_question_id, :security_question, :security_answer_hash, 'student', 0, 0, 'pending_verification', 'pending', NOW())");
         $insert->execute([
             'first_name' => $firstName,
             'middle_name' => $middleName !== '' ? $middleName : null,
             'last_name' => $lastName,
             'email' => $email,
             'password_hash' => $hash,
+            'security_question_id' => $securityQuestionId,
             'security_question' => $securityQuestion,
             'security_answer_hash' => $answerHash,
         ]);
@@ -195,10 +191,10 @@ $flashes = cvcarts_get_flash();
 
                     <div class="input-group">
                         <label for="security-question">Security Question</label>
-                        <select id="security-question" name="security_question" required>
+                        <select id="security-question" name="security_question_id" required>
                             <option value="">Choose a security question</option>
-                            <?php foreach ($validSecurityQuestions as $question): ?>
-                                <option value="<?php echo cvcarts_h($question); ?>"><?php echo cvcarts_h($question); ?></option>
+                            <?php foreach ($validSecurityQuestions as $questionId => $question): ?>
+                                <option value="<?php echo $questionId; ?>"><?php echo cvcarts_h($question); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>

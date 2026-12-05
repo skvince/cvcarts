@@ -164,6 +164,16 @@ function cvcarts_normalize_answer(string $answer): string {
     return preg_replace('/\s+/u', ' ', $answer) ?? $answer;
 }
 
+function cvcarts_security_questions(): array {
+    return [
+        1 => 'What was the name of your first school?',
+        2 => 'What was your childhood nickname?',
+        3 => 'What city were you born in?',
+        4 => 'What was the name of your favorite teacher?',
+        5 => "What was your first pet's name?",
+    ];
+}
+
 function cvcarts_password_is_strong(string $password): bool {
     $length = function_exists('mb_strlen') ? mb_strlen($password, 'UTF-8') : strlen($password);
     return $length >= 12

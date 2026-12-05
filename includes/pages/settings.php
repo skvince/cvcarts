@@ -9,13 +9,7 @@ if ($isAdmin) {
 }
 $settingsRoute = $isAdmin ? '/admin/settings/index.php' : '/student/settings/index.php';
 $dashboardRoute = $isAdmin ? '/admin/dashboard.php' : '/student/shop/index.php';
-$securityQuestions = [
-    1 => 'What was the name of your first school?',
-    2 => 'What was your childhood nickname?',
-    3 => 'What city were you born in?',
-    4 => 'What was the name of your favorite teacher?',
-    5 => "What was your first pet's name?",
-];
+$securityQuestions = cvcarts_security_questions();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     cvcarts_require_csrf();
